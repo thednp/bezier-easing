@@ -1,4 +1,4 @@
-import type { BezierEasingFunction } from '../../src/easing-function';
+import type { BezierEasingFunction } from "../../src/easing-function.ts";
 
 const tweens: Tween[] = [];
 let tick = 0;
@@ -36,7 +36,7 @@ export default class Tween {
     this.propsStart = propsStart;
     this.propsEnd = propsEnd;
     this.duration = duration || 700;
-    this.easing = easing || 'linear';
+    this.easing = easing || "linear";
     this._onUpdate = () => null;
     return this;
   }
@@ -59,7 +59,7 @@ export default class Tween {
     elapsed = duration === 0 || elapsed > 1 ? 1 : elapsed;
     const progress = easing(elapsed);
 
-    if (typeof this._onUpdate === 'function') {
+    if (typeof this._onUpdate === "function") {
       this._onUpdate.call(this, progress);
     }
 

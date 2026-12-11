@@ -1,5 +1,5 @@
 import type { BezierEasingFunction } from "./easing-function.ts";
-import { version } from "../package.json";
+import pkg from "../package.json" with { type: "JSON" };
 
 /**
  * Creates cubic-bezier easing functions for animation engines.
@@ -9,7 +9,7 @@ import { version } from "../package.json";
  * @class
  */
 export default class CubicBezier {
-  static version = version;
+  static version = pkg.version;
   public cx: number;
   public bx: number;
   public ax: number;
@@ -25,13 +25,7 @@ export default class CubicBezier {
    * @param functionName - an optional function name
    * @returns a new CubicBezier easing function
    */
-  constructor(
-    x1?: number,
-    y1?: number,
-    x2?: number,
-    y2?: number,
-    functionName?: string,
-  ) {
+  constructor(x1?: number, y1?: number, x2?: number, y2?: number, functionName?: string) {
     // pre-calculate the polynomial coefficients
     // First and last control points are implied to be (0.0, 0.0) and (1.0, 1.0)
     const p1x = x1 || 0;
@@ -43,8 +37,8 @@ export default class CubicBezier {
     const name = functionName
       ? functionName
       : allNumbers
-      ? `cubic-bezier(${[p1x, p1y, p2x, p2y].join(",")})`
-      : "linear";
+        ? `cubic-bezier(${[p1x, p1y, p2x, p2y].join(",")})`
+        : "linear";
 
     this.cx = 3 * p1x;
     this.bx = 3 * (p2x - p1x) - this.cx;

@@ -1,5 +1,6 @@
-.nyc_output
 node_modules
+.nyc_output
 experiments
 coverage
-
+.vitest/
+test/__screenshots__

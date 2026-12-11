@@ -1,0 +1,13 @@
+# @thednp/bezier-easing
+
+🍬 A Typescript based cubic-bezier easing functions factory for KUTE.js based on UnitBezier
+
+Install:
+
+  npm install @thednp/bezier-easing
+  pnpm add @thednp/bezier-easing
+  bun add @thednp/bezier-easing
+  vp add @thednp/bezier-easing
+
+Entry points: dist/index.mjs (ESM), dist/index.cjs (CJS), dist/index.js (browser global CubicBezier), types in dist/index.d.mts.
+See AGENTS.md for commands and conventions.
