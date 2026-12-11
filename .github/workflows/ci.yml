@@ -43,13 +43,8 @@ jobs:
       - name: Check formatting, lint, and types
         run: vp check
 
-      - name: Run tests with coverage
-        run: vp test
-
-      - name: Build package
+      - name: Build
         run: vp pack
 
-      - name: Upload coverage report to Coveralls
-        uses: coverallsapp/github-action@master
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Test
+        run: vp test
