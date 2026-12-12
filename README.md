@@ -1,5 +1,6 @@
 ## CubicBezier
 
+[![Coverage Status](https://coveralls.io/repos/github/thednp/bezier-easing/badge.svg)](https://coveralls.io/github/thednp/bezier-easing)
 [![ci](https://github.com/thednp/bezier-easing/actions/workflows/ci.yml/badge.svg)](https://github.com/thednp/bezier-easing/actions/workflows/ci.yml)
 [![NPM Version](https://img.shields.io/npm/v/@thednp/bezier-easing.svg)](https://www.npmjs.com/package/@thednp/bezier-easing)
 
