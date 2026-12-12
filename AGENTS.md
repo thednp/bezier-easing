@@ -6,7 +6,7 @@
 
 - Published on GitHub: yes (has .git)
 - Default branch: `master`
-- Entry: `src/index.ts` → `dist/index.js` (UMD browser bundle), `dist/index.mjs` (ESM), `dist/index.d.mts`. ESM-only: no CJS build or `require` export.
+- Entry: `src/index.ts` → `dist/index.js` (IIFE browser bundle), `dist/index.mjs` (ESM), `dist/index.d.mts`. ESM-only: no CJS build or `require` export.
 
 ## Project Map
 
@@ -51,4 +51,4 @@ local `stripCoverageDirectives` plugin in `vite.config.ts` — do not add
 - [ ] Version bumped in `package.json` and `CHANGELOG.md` updated.
 - [ ] CI uses `voidzero-dev/setup-vp` with `vp check` / `vp pack` / `vp test`; no Deno steps.
 - [ ] Install docs list, in order: `npm install`, `pnpm add`, `bun add`, `vp add`.
-- [ ] Banner only on the IIFE/UMD bundle in `vite.config.ts` `pack` options.
+- [ ] Banner only on the IIFE bundle in `vite.config.ts` `pack` options.

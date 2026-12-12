@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Browser bundle format changed from UMD to IIFE (`dist/index.js`); the
+  `CubicBezier` global is unchanged.
 - Updated GitHub workflows to the latest templates (`actions/checkout@v7`,
   `voidzero-dev/setup-vp` with Node 26, `vp check` → `vp pack` → `vp test`);
   dropped the Coveralls upload step and badge.
@@ -22,7 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Breaking:** CommonJS support. The `dist/index.cjs` bundle (and its
   `.d.cts` declarations) and the `require` export condition are gone; the
-  package is now ESM-only (`dist/index.mjs`) plus the UMD browser bundle
+  package is now ESM-only (`dist/index.mjs`) plus the IIFE browser bundle
   (`dist/index.js`).
 
 ## [1.0.15] - 2026-12-11

@@ -59,9 +59,9 @@ export default defineConfig({
   },
   pack: [
     {
-      // UMD (banner only on this format)
-      format: "umd",
-      banner: miniBanner.replace("$package", "UMD"),
+      // IIFE (banner only on this format)
+      format: "iife",
+      banner: miniBanner.replace("$package", "IIFE"),
       entry: resolve(__dirname, "src/index.ts"),
       plugins: [stripCoverageDirectives()],
       outputOptions: {
@@ -99,6 +99,6 @@ export default defineConfig({
         },
       },
     },
-    // No CJS build: packages are ESM-only (plus IIFE/UMD browser bundle).
+    // No CJS build: packages are ESM-only (plus the IIFE browser bundle).
   ],
 });

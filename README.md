@@ -23,7 +23,7 @@ bun add @thednp/bezier-easing
 vp add @thednp/bezier-easing
 ```
 
-The package is **ESM-only** — there is no CommonJS build or `require` export. For plain browser-global usage, `dist/index.js` is a self-contained UMD bundle exposing the `CubicBezier` global:
+The package is **ESM-only** — there is no CommonJS build or `require` export. For plain browser-global usage, `dist/index.js` is a self-contained IIFE bundle exposing the `CubicBezier` global:
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@thednp/bezier-easing/dist/index.js"></script>

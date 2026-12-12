@@ -29,7 +29,7 @@ Behavior:
 - `CubicBezier.version` exposes the package version.
 
 Entry points: dist/index.mjs (ESM; the package is ESM-only, no CJS),
-dist/index.js (browser global CubicBezier, UMD), types in dist/index.d.mts.
+dist/index.js (browser global CubicBezier, IIFE), types in dist/index.d.mts.
 
 Development: Vite+ (`vp install`, `vp check`, `vp test`, `vp pack`). Tests
 run in happy-dom with a small rAF-driven animation fixture; see
