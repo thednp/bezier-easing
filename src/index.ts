@@ -1,5 +1,5 @@
 import type { BezierEasingFunction } from "./easing-function.ts";
-import pkg from "../package.json" with { type: "JSON" };
+import { version } from "./version.ts";
 
 /**
  * Creates cubic-bezier easing functions for animation engines.
@@ -9,7 +9,7 @@ import pkg from "../package.json" with { type: "JSON" };
  * @class
  */
 export default class CubicBezier {
-  static version = pkg.version;
+  static version = version;
   public cx: number;
   public bx: number;
   public ax: number;

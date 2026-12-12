@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [1.1.0] - 2026-12-12
+
+### Changed
+
+- Updated GitHub workflows to the latest templates (`actions/checkout@v7`,
+  `voidzero-dev/setup-vp` with Node 26, `vp check` → `vp pack` → `vp test`);
+  dropped the Coveralls upload step and badge.
+- `CubicBezier.version` is now sourced from `src/version.ts`.
+- Refreshed README/AGENTS/llms documentation (install layout, browser-global
+  usage, ESM-only note, testing guidance).
+
+### Removed
+
+- **Breaking:** CommonJS support. The `dist/index.cjs` bundle (and its
+  `.d.cts` declarations) and the `require` export condition are gone; the
+  package is now ESM-only (`dist/index.mjs`) plus the UMD browser bundle
+  (`dist/index.js`).
+
 ## [1.0.15] - 2026-12-11
 
 ### Changed

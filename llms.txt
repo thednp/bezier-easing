@@ -2,12 +2,35 @@
 
 🍬 A Typescript based cubic-bezier easing functions factory for KUTE.js based on UnitBezier
 
-Install:
+Install (in this order):
 
   npm install @thednp/bezier-easing
   pnpm add @thednp/bezier-easing
   bun add @thednp/bezier-easing
   vp add @thednp/bezier-easing
 
-Entry points: dist/index.mjs (ESM), dist/index.cjs (CJS), dist/index.js (browser global CubicBezier), types in dist/index.d.mts.
-See AGENTS.md for commands and conventions.
+Usage:
+
+  import CubicBezier from "@thednp/bezier-easing";
+
+  const easeCubicInOut = new CubicBezier(0.645, 0.045, 0.355, 1);
+  // easeCubicInOut is a BezierEasingFunction: (t: number) => number,
+  // named "cubic-bezier(0.645,0.045,0.355,1)" by default.
+
+  const easeOut = new CubicBezier(0, 0, 0.58, 1, "easeOut");
+
+Behavior:
+
+- Constructor takes x1, y1, x2, y2 control points (defaults 0, 0, 1, 1 →
+  linear) plus an optional function name.
+- The returned easing function also carries the curve coefficients and
+  sampling methods (`sampleCurveX/Y`, `solveCurveX`, …); see
+  `src/easing-function.ts` for the `BezierEasingFunction` interface.
+- `CubicBezier.version` exposes the package version.
+
+Entry points: dist/index.mjs (ESM; the package is ESM-only, no CJS),
+dist/index.js (browser global CubicBezier, UMD), types in dist/index.d.mts.
+
+Development: Vite+ (`vp install`, `vp check`, `vp test`, `vp pack`). Tests
+run in happy-dom with a small rAF-driven animation fixture; see
+test/index.spec.ts. See AGENTS.md for conventions and the publish checklist.

@@ -6,12 +6,14 @@
 
 - Published on GitHub: yes (has .git)
 - Default branch: `master`
-- Entry: `src/index.ts` → `dist/index.js` (IIFE/UMD), `dist/index.mjs` (ESM), `dist/index.cjs` (CJS), `dist/index.d.mts` / `dist/index.d.cts`
+- Entry: `src/index.ts` → `dist/index.js` (UMD browser bundle), `dist/index.mjs` (ESM), `dist/index.d.mts`. ESM-only: no CJS build or `require` export.
 
 ## Project Map
 
-- `src/easing-function.ts`
-- `src/index.ts`
+- `src/easing-function.ts`: `BezierEasingFunction` interface (callable + curve sampling surface).
+- `src/index.ts`: `CubicBezier` class/factory (default export; `static version` from `src/version.ts`).
+- `src/version.ts`: package version re-export.
+- `test/index.spec.ts`: happy-dom tests (animation-engine fixture drives a rAF ticker; assertions via `@testing-library/dom` + `waitFor`).
 - `vite.config.ts`: Vite+ build, check, test, and staged-file configuration (single config; no separate vitest/tsdown config).
 - `dist/`: generated bundles; never edit by hand.
 
@@ -24,6 +26,16 @@
 | Auto-fix                   | `vp check --fix` |
 | Build                      | `vp pack`        |
 | Test                       | `vp test`        |
+
+## Testing
+
+Tests run in happy-dom (`environment: "happy-dom"` in `vite.config.ts`) with
+Istanbul coverage of `src/` (maintained at 100%). The animation fixture in
+`test/fixtures/basic-animation-engine.ts` drives `requestAnimationFrame`;
+keep timing-sensitive assertions on `waitFor` of final styles rather than
+fixed sleeps. Coverage directives in `src/` are stripped from `dist/` by the
+local `stripCoverageDirectives` plugin in `vite.config.ts` — do not add
+`vite-plugin-strip-comments`.
 
 ## Conventions
 

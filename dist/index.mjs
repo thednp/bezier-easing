@@ -1,5 +1,5 @@
-// package.json
-var version = "1.0.15";
+// src/version.ts
+const version = "1.1.0";
 // src/index.ts
 /**
 * Creates cubic-bezier easing functions for animation engines.
