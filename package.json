@@ -1,7 +1,7 @@
 {
   "name": "@thednp/bezier-easing",
-  "version": "1.1.0",
-  "description": "🍬 A Typescript based cubic-bezier easing functions factory for KUTE.js based on UnitBezier",
+  "version": "2.0.0",
+  "description": "🍬 A Typescript based cubic-bezier easing function factory for KUTE.js and other animation engines",
   "keywords": [
     "animation",
     "animation engine",
@@ -43,6 +43,11 @@
       "types": "./dist/index.d.mts",
       "import": "./dist/index.mjs",
       "default": "./dist/index.mjs"
+    },
+    "./presets": {
+      "types": "./dist/presets.d.mts",
+      "import": "./dist/presets.mjs",
+      "default": "./dist/presets.mjs"
     }
   },
   "publishConfig": {
@@ -55,20 +60,16 @@
     "clean-coverage": "rm -rf coverage .nyc_output",
     "test": "vpr pre-test && vp test",
     "test:watch": "vpr pre-test && vp test watch",
-    "format": "vp fmt src test",
-    "lint": "vpr lint:types && vpr lint:ts",
-    "lint:ts": "vp lint src",
-    "lint:types": "tsc --noEmit",
-    "fix:ts": "vp lint src --fix",
-    "build": "vp pack",
-    "prepublishOnly": "vp up --latest && vpr format && vpr lint && vpr build && vp check --fix"
+    "bench": "vpx bench/index.ts",
+    "prepublishOnly": "vp up --latest && vp pack && vp check --fix"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",
     "@types/node": "^26.6.12",
     "@vitest/coverage-istanbul": "catalog:",
     "happy-dom": "^21.0.4",
-    "typescript": "7.1.0-beta",
-    "vite-plus": "catalog:"
+    "typescript": "7.1.2",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
   }
 }

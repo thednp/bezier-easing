@@ -1,6 +1,6 @@
 # @thednp/bezier-easing
 
-🍬 A Typescript based cubic-bezier easing functions factory for KUTE.js based on UnitBezier
+🍬 A TypeScript based cubic-bezier easing function factory for KUTE.js and other animation engines, based on UnitBezier by Apple (v2.0.0).
 
 Install (in this order):
 
@@ -11,26 +11,51 @@ Install (in this order):
 
 Usage:
 
-  import CubicBezier from "@thednp/bezier-easing";
+  import BezierEasing from "@thednp/bezier-easing";
 
-  const easeCubicInOut = new CubicBezier(0.645, 0.045, 0.355, 1);
+  const easeCubicInOut = BezierEasing(0.645, 0.045, 0.355, 1);
   // easeCubicInOut is a BezierEasingFunction: (t: number) => number,
   // named "cubic-bezier(0.645,0.045,0.355,1)" by default.
 
-  const easeOut = new CubicBezier(0, 0, 0.58, 1, "easeOut");
+  const easeOut = BezierEasing(0, 0, 0.58, 1, "easeOut");
+
+Presets:
+
+  import { ease, easeInOut, bezierCubicOut, bezierBackInOut } from "@thednp/bezier-easing/presets";
+
+Types and version:
+
+  import BezierEasing, { version } from "@thednp/bezier-easing";
+  import type { BezierEasingFunction } from "@thednp/bezier-easing";
 
 Behavior:
 
-- Constructor takes x1, y1, x2, y2 control points (defaults 0, 0, 1, 1 →
-  linear) plus an optional function name.
-- The returned easing function also carries the curve coefficients and
-  sampling methods (`sampleCurveX/Y`, `solveCurveX`, …); see
-  `src/easing-function.ts` for the `BezierEasingFunction` interface.
-- `CubicBezier.version` exposes the package version.
+- Call BezierEasing(x1, y1, x2, y2, functionName?) without `new` — it is a
+  regular factory function (since 2.0.0; the 1.x class constructor could not
+  type its returned easing function).
+- Control points default to (0, 0, 1, 1) → "linear"; any non-number parameter
+  falls back to "linear". Custom names are supported.
+- Functions are cached by name: calling BezierEasing again with the same name
+  returns the cached function.
+- The returned easing function is just (t: number) => number plus a writable
+  `name` property; curve coefficients and sampling methods are not exposed.
+- 29 presets are available from the `./presets` subpath (linear, ease,
+  easeIn, easeOut, easeInOut, bezierSinusoidal*, bezierQuadratic*,
+  bezierCubic*, bezierQuartic*, bezierQuintic*, bezierExponential*,
+  bezierCircular*, bezierBack*); they share the factory cache by name.
+- Named `version` export holds the package version.
+
+Browser global (IIFE):
+
+  <script src="https://cdn.jsdelivr.net/npm/@thednp/bezier-easing/dist/index.js"></script>
+  const ease = BezierEasing(0.25, 0.1, 0.25, 1); // callable; BezierEasing.version
 
 Entry points: dist/index.mjs (ESM; the package is ESM-only, no CJS),
-dist/index.js (browser global CubicBezier, IIFE), types in dist/index.d.mts.
+dist/presets.mjs (ESM presets), dist/index.js (browser global BezierEasing,
+IIFE), types in dist/index.d.mts and dist/presets.d.mts.
 
-Development: Vite+ (`vp install`, `vp check`, `vp test`, `vp pack`). Tests
-run in happy-dom with a small rAF-driven animation fixture; see
-test/index.spec.ts. See AGENTS.md for conventions and the publish checklist.
+Development: Vite+ (`vp install`, `vp check`, `vp test`, `vp pack`), 100%
+coverage thresholds in happy-dom. Benchmark: `vpx ./bench/index.ts`
+(`--update-readme` rewrites the README benchmark table between
+<!-- BENCH:START --> and <!-- BENCH:END -->). See AGENTS.md for conventions
+and the publish checklist.

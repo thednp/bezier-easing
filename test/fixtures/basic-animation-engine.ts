@@ -1,4 +1,4 @@
-import type { BezierEasingFunction } from "../../src/easing-function.ts";
+import type { BezierEasingFunction } from "../../src/index.ts";
 
 const tweens: Tween[] = [];
 let tick = 0;

@@ -2,10 +2,10 @@ import { resolve } from "node:path";
 import { defineConfig } from "vite-plus";
 import pkg from "./package.json" with { type: "JSON" };
 
-const NAME = "CubicBezier";
+const NAME = "BezierEasing";
 
 const year = new Date().getFullYear();
-const miniBanner = `/*! CubicBezier $package v${pkg.version} | ${pkg.author} © ${year} | ${pkg.license}-License */`;
+const miniBanner = `/*! BezierEasing $package v${pkg.version} | ${pkg.author} © ${year} | ${pkg.license}-License */`;
 
 /**
  * Removes only Istanbul coverage directives from library source before bundling.
@@ -36,7 +36,7 @@ export default defineConfig({
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
-    ignorePatterns: ["dist/**", "coverage/**", "experiments/**", "docs/**"],
+    ignorePatterns: ["dist/**", "bench/**", "coverage/**", "experiments/**", "docs/**"],
     options: { typeAware: true, typeCheck: true },
   },
   test: {
@@ -49,6 +49,12 @@ export default defineConfig({
       reporter: ["html", "text", "lcov"],
       enabled: true,
       include: ["src/**/*"],
+      thresholds: {
+        statements: 100,
+        branches: 100,
+        functions: 100,
+        lines: 100,
+      },
     },
   },
   base: "./",
@@ -62,7 +68,7 @@ export default defineConfig({
       // IIFE (banner only on this format)
       format: "iife",
       banner: miniBanner.replace("$package", "IIFE"),
-      entry: resolve(__dirname, "src/index.ts"),
+      entry: resolve(__dirname, "src/index-iife.ts"),
       plugins: [stripCoverageDirectives()],
       outputOptions: {
         codeSplitting: false,
@@ -82,7 +88,10 @@ export default defineConfig({
     {
       format: "esm",
       platform: "neutral",
-      entry: resolve(__dirname, "src/index.ts"),
+      entry: {
+        index: resolve(__dirname, "src/index.ts"),
+        presets: resolve(__dirname, "src/presets.ts"),
+      },
       plugins: [stripCoverageDirectives()],
       target: "esnext",
       sourcemap: true,
@@ -92,7 +101,7 @@ export default defineConfig({
       },
       outExtensions: () => ({ js: ".mjs", dts: ".d.mts" }),
       outputOptions: {
-        codeSplitting: false,
+        codeSplitting: true,
         comments: { legal: true, annotation: true, jsdoc: true },
         globals: {
           [pkg.name]: NAME,
