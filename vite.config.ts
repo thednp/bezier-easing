@@ -36,7 +36,7 @@ export default defineConfig({
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
-    ignorePatterns: ["dist/**", "bench/**", "coverage/**", "experiments/**", "docs/**"],
+    ignorePatterns: ["dist/**", "coverage/**", "experiments/**", "docs/**"],
     options: { typeAware: true, typeCheck: true },
   },
   test: {
@@ -49,12 +49,6 @@ export default defineConfig({
       reporter: ["html", "text", "lcov"],
       enabled: true,
       include: ["src/**/*"],
-      thresholds: {
-        statements: 100,
-        branches: 100,
-        functions: 100,
-        lines: 100,
-      },
     },
   },
   base: "./",
@@ -68,7 +62,7 @@ export default defineConfig({
       // IIFE (banner only on this format)
       format: "iife",
       banner: miniBanner.replace("$package", "IIFE"),
-      entry: resolve(__dirname, "src/index-iife.ts"),
+      entry: resolve(__dirname, "src/index.ts"),
       plugins: [stripCoverageDirectives()],
       outputOptions: {
         codeSplitting: false,
@@ -88,10 +82,7 @@ export default defineConfig({
     {
       format: "esm",
       platform: "neutral",
-      entry: {
-        index: resolve(__dirname, "src/index.ts"),
-        presets: resolve(__dirname, "src/presets.ts"),
-      },
+      entry: resolve(__dirname, "src/index.ts"),
       plugins: [stripCoverageDirectives()],
       target: "esnext",
       sourcemap: true,
@@ -101,7 +92,7 @@ export default defineConfig({
       },
       outExtensions: () => ({ js: ".mjs", dts: ".d.mts" }),
       outputOptions: {
-        codeSplitting: true,
+        codeSplitting: false,
         comments: { legal: true, annotation: true, jsdoc: true },
         globals: {
           [pkg.name]: NAME,

@@ -43,11 +43,6 @@
       "types": "./dist/index.d.mts",
       "import": "./dist/index.mjs",
       "default": "./dist/index.mjs"
-    },
-    "./presets": {
-      "types": "./dist/presets.d.mts",
-      "import": "./dist/presets.mjs",
-      "default": "./dist/presets.mjs"
     }
   },
   "publishConfig": {
@@ -60,16 +55,16 @@
     "clean-coverage": "rm -rf coverage .nyc_output",
     "test": "vpr pre-test && vp test",
     "test:watch": "vpr pre-test && vp test watch",
-    "bench": "vpx bench/index.ts",
-    "prepublishOnly": "vp up --latest && vp pack && vp check --fix"
+    "build": "vp pack",
+    "prepublishOnly": "vp up --latest && vp pack && vp check --fix",
+    "bench": "vpx bench/index.ts"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",
     "@types/node": "^26.6.12",
     "@vitest/coverage-istanbul": "catalog:",
     "happy-dom": "^21.0.4",
-    "typescript": "7.1.2",
-    "vite-plus": "catalog:",
-    "vitest": "catalog:"
+    "typescript": "7.1.0-beta",
+    "vite-plus": "catalog:"
   }
 }
