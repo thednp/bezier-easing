@@ -64,7 +64,8 @@
     "@types/node": "^26.6.12",
     "@vitest/coverage-istanbul": "catalog:",
     "happy-dom": "^21.0.4",
-    "typescript": "7.1.0-beta",
-    "vite-plus": "catalog:"
+    "typescript": "7.1.2",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
   }
 }
